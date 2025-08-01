@@ -14,7 +14,5 @@ fake-news-detector/
 ├── test/
 │   └── api_test_page.html
 └── docs/
-    ├── images/
-    │   └── screenshot.png
     ├── api_doc.html
     └── usage.md
