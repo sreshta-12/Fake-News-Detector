@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Fake News Detection API Documentation</title>
+
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --bg-color: #f8f9fa;
+            --text-color: #333;
+            --code-bg: #f5f5f5;
+            --border-color: #ddd;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            padding: 0;
+            margin: 0;
+        }
+        
+        header {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        header h1 {
+            margin-bottom: 0.5rem;
+        }
+        
+        header p {
+            opacity: 0.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        nav {
+            background-color: var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            overflow-x: auto;
+        }
+        
+        nav ul li {
+            padding: 0;
+        }
+        
+        nav ul li a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            white-space: nowrap;
+            transition: background-color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        section {
+            padding: 2rem 0;
+            scroll-margin-top: 3.5rem;
+        }
+        
+        h2 {
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        h3 {
+            color: var(--primary-color);
+            margin: 1.5rem 0 1rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            border: 1px solid var(--border-color);
+        }
+        
+        th, td {
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            text-align: left;
+        }
+        
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background-color: rgba(0, 0, 0, 0.025);
+        }
+        
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: var(--code-bg);
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-size: 0.9em;
+        }
+        
+        pre {
+            background-color: var(--code-bg);
+            padding: 1rem;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            border: 1px solid var(--border-color);
+        }
+        
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            font-size: 0.95em;
+        }
+        
+        .endpoint {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .endpoint-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .method {
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            color: white;
+            font-weight: bold;
+            margin-right: 1rem;
+            font-size: 0.9em;
+            min-width: 60px;
+            text-align: center;
+        }
+        
+        .method-post {
+            background-color: var(--success-color);
+        }
+        
+        .method-get {
+            background-color: var(--primary-color);
+        }
+        
+        .path {
+            font-weight: bold;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.1em;
+        }
+        
+        .response-example, .request-example {
+            margin: 1rem 0;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .info-box {
+            background-color: rgba(52, 152, 219, 0.1);
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .warning-box {
+            background-color: rgba(241, 196, 15, 0.1);
+            border-left: 4px solid var(--warning-color);
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            nav ul {
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>AI虚假新闻检测 API 文档</h1>
+            <p>基于大型语言模型（LLM）的虚假新闻检测服务</p>
+        </div>
+    </header>
+    
+    <nav>
+       <div class="container">
+    <ul>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#endpoints">API Endpoints</a></li>
+        <li><a href="#examples">Usage Examples</a></li>
+        <li><a href="#errors">Error Handling</a></li>
+        <li><a href="#implementation">Implementation Details</a></li>
+        <li><a href="#deployment">Deployment Instructions</a></li>
+        <li><a href="#limitations">Limitations</a></li>
+    </ul>
+</div>
+</nav>
+
+<main class="container">
+    <section id="overview">
+        <h2>Overview</h2>
+        <div class="card">
+            <p>The AI Fake News Detection API is a service based on large language models (LLMs) that can analyze news text, extract key claims, search for related evidence, and determine the truthfulness of those claims. This API is built using the FastAPI framework, supports REST requests, and is suitable for integration into various applications.</p>
+            
+            <h3>Basic Information</h3>
+            <ul>
+                <li><strong>Base URL</strong>: <code>http://localhost:8080</code></li>
+                <li><strong>API Version</strong>: 1.0.0</li>
+                <li><strong>Default Model</strong>: Qwen2.5-14B-Instruct-AWQ</li>
+            </ul>
+            
+            <h3>Authentication</h3>
+            <p>The current version of the API does not require authentication. It is primarily intended for local or internal network use.</p>
+            
+            <div class="info-box">
+                <p>This API utilizes LLMs for fact-checking to ensure the accuracy and reliability of information. It helps users identify fake news through automated analysis and evidence retrieval.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="endpoints">
+        <h2>API Endpoints</h2>
+
+        <div class="endpoint">
+            <div class="endpoint-title">
+                <span class="method method-post">POST</span>
+                <span class="path">/check</span>
+            </div>
+            <div class="card">
+                <p><strong>Description</strong>: Analyzes the input news text, extracts the core claim, and evaluates its truthfulness based on web-sourced evidence.</p>
+
+                <h3>Request Body</h3>
+                <pre><code>{
+  "text": "News text to be checked",
+  "api_base": "http://localhost:8000/v1",
+  "model": "Qwen2.5-14B-Instruct-AWQ",
+  "temperature": 0.0,
+  "max_tokens": 1000
+}</code></pre>
+
+                <h3>Parameter Description</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Type</th>
+                            <th>Required</th>
+                            <th>Default</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>text</td>
+                            <td>string</td>
+                            <td>Yes</td>
+                            <td>-</td>
+                            <td>The news text to be verified</td>
+                        </tr>
+                        <tr>
+                            <td>api_base</td>
+                            <td>string</td>
+                            <td>No</td>
+                            <td>"http://localhost:8000/v1"</td>
+                            <td>Base URL of the LLM API</td>
+                        </tr>
+                        <tr>
+                            <td>model</td>
+                            <td>string</td>
+                            <td>No</td>
+                            <td>"Qwen2.5-14B-Instruct-AWQ"</td>
+                            <td>The model used for evaluation</td>
+                        </tr>
+                        <tr>
+                            <td>temperature</td>
+                            <td>float</td>
+                            <td>No</td>
+                            <td>0.0</td>
+                            <td>Model creativity setting (0.0 = deterministic, 1.0 = creative)</td>
+                        </tr>
+                        <tr>
+                            <td>max_tokens</td>
+                            <td>integer</td>
+                            <td>No</td>
+                            <td>1000</td>
+                            <td>Maximum number of tokens in the response</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Response</h3>
+                <pre><code>{
+  "claim": "Extracted core claim",
+  "verdict": "TRUE/FALSE/PARTIALLY TRUE/UNVERIFIABLE",
+  "reasoning": "Detailed reasoning process",
+  "evidence": [
+    {
+      "text": "Evidence text",
+      "source": "Evidence source URL",
+      "similarity": 0.95
+    },
+    {...}
+  ],
+  "timestamp": "2025-05-18T12:34:56.789"
+}</code></pre>
+
+                <h3>Response Fields</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Type</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>claim</td>
+                            <td>string</td>
+                            <td>The core claim extracted from the input</td>
+                        </tr>
+                        <tr>
+                            <td>verdict</td>
+                            <td>string</td>
+                            <td>Result of the fact-check: TRUE, FALSE, PARTIALLY TRUE, or UNVERIFIABLE</td>
+                        </tr>
+                        <tr>
+                            <td>reasoning</td>
+                            <td>string</td>
+                            <td>Explanation of the reasoning process for the verdict</td>
+                        </tr>
+                        <tr>
+                            <td>evidence</td>
+                            <td>array</td>
+                            <td>Array of evidence supporting the verdict</td>
+                        </tr>
+                        <tr>
+                            <td>evidence[].text</td>
+                            <td>string</td>
+                            <td>The evidence text</td>
+                        </tr>
+                        <tr>
+                            <td>evidence[].source</td>
+                            <td>string</td>
+                            <td>URL of the source of the evidence</td>
+                        </tr>
+
+                            <tr>
+                                <td>evidence[].similarity</td>
+                                <td>float</td>
+                                <td>Relevance score between the evidence and the claim (ranging from 0 to 1)</td>
+                         </tr>
+                         <tr>
+                        <td>timestamp</td>
+                         <td>string</td>
+                         <td>Timestamp of the generated response (in ISO format)</td>
+
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="endpoint">
+                <div class="endpoint-title">
+                    <span class="method method-get">GET</span>
+                    <span class="path">/health</span>
+                </div>
+                <div class="card">
+                   <p><strong>Description</strong>: Check whether the API service is running properly.</p>
+
+<h3>Response</h3>
+
+                    <pre><code>{
+  "status": "healthy"
+}</code></pre>
+                </div>
+            </div>
+        </section>
+        
+        <section id="examples">
+            <h2>Usage Examples</h2>
+
+<h3>Using curl</h3>
+<div class="card">
+    <pre><code>curl -X POST "http://localhost:8080/check" \
+ -H "Content-Type: application/json" \
+ -d '{
+       "text": "In 2023, China's GDP growth rate reached 15%, a record high.",
+       "temperature": 0.0
+     }'</code></pre>
+</div>
+
+<h3>Python Example</h3>
+
+            <div class="card">
+                <pre><code>import requests
+import json
+
+url = "http://localhost:8080/check"
+
+payload = {
+    "text": "In 2023, China's GDP growth rate reached 15%, setting a record high."
+
+    "api_base": "http://localhost:8000/v1",
+    "model": "Qwen2.5-14B-Instruct-AWQ",
+    "temperature": 0.0
+}
+
+headers = {
+    "Content-Type": "application/json"
+}
+
+response = requests.post(url, headers=headers, data=json.dumps(payload))
+result = response.json()
+print(json.dumps(result, indent=2, ensure_ascii=False))</code></pre>
+            </div>
+            
+            <h3>JavaScript Example</h3>
+
+            <div class="card">
+                <pre><code>async function checkNews() {
+    const url = "http://localhost:8080/check";
+    
+    const payload = {
+        "text": "In 2023, China's GDP growth rate reached 15%, setting a new record."
+
+        temperature: 0.0
+    };
+    
+    try {
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+        });
+        
+        const result = await response.json();
+        console.log(result);
+    } catch (error) {
+        console.error("Error:", error);
+    }
+}</code></pre>
+            </div>
+        </section>
+        
+        <section id="errors">
+            <h2>Error Handling</h2>
+<div class="card">
+    <p>When an error occurs, the API will return a standard HTTP error code and detailed information:</p>
+    
+    <pre><code>{
+  "detail": "Error occurred during fact-checking: Specific error message"
+}</code></pre>
+    
+    <h3>Common Error Codes</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Status Code</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>400</td>
+                <td>Request parameter error or incorrect format</td>
+
+                        </tr>
+                        <tr>
+                            <td>500</td>
+                            <td>Internal server error, such as LLM API being unavailable or exceptions during processing</td>
+</tr>
+</tbody>
+</table>
+
+<div class="warning-box">
+    <p>Note: Make sure the LLM service is running correctly and that the provided API base URL is accurate. If deploying with Docker, ensure proper network connectivity between containers.</p>
+</div>
+</div>
+</section>
+
+<section id="implementation">
+    <h2>Implementation Details</h2>
+    <div class="card">
+        <h3>Processing Workflow</h3>
+        <ol>
+            <li><strong>Claim Extraction</strong>: Use LLM to extract core claims from the input text.</li>
+            <li><strong>Evidence Retrieval</strong>: Use the DuckDuckGo search engine to gather relevant evidence.</li>
+            <li><strong>Evidence Ranking</strong>: Use the BGE-M3 embedding model to rank the evidence chunks based on relevance.</li>
+            <li><strong>Claim Evaluation</strong>: Evaluate the truthfulness of the claim based on the ranked evidence.</li>
+        </ol>
+
+                
+               <h3>Dependencies</h3>
+<ul>
+    <li><strong>LLM Engine</strong>: Uses the Qwen2.5 model for claim extraction and evaluation</li>
+    <li><strong>Embedding Model</strong>: Uses BGE-M3 for semantic similarity calculation</li>
+    <li><strong>Search Engine</strong>: Uses DuckDuckGo API to search for relevant evidence</li>
+</ul>
+
+<div class="info-box">
+    <p>The system runs the Qwen2.5 model locally. A lower temperature parameter (0.0) makes the model more deterministic, making it more suitable for fact-checking tasks.</p>
+</div>
+</div>
+</section>
+
+<section id="deployment">
+    <h2>Deployment Instructions</h2>
+    <div class="card">
+        <h3>Start with Gunicorn</h3>
+        <pre><code>gunicorn -c gunicorn.conf.py api:app</code></pre>
+
+        <h3>Performance Considerations</h3>
+        <ul>
+            <li>The response time of each request depends on the LLM's response speed and the efficiency of web search</li>
+            <li>It is recommended to use asynchronous processing for long-running requests</li>
+            <li>By default, the API runs 4 Gunicorn worker processes; this can be adjusted based on your hardware resources</li>
+        </ul>
+    </div>
+</section>
+
+<section id="limitations">
+    <h2>Limitations</h2>
+    <div class="card">
+        <ul>
+            <li>The current version relies on external search engines for evidence, which may be limited by network conditions</li>
+            <li>Detection accuracy may be lower for content not in Chinese or English</li>
+            <li>Due to reliance on LLMs, results may carry inherent biases or inaccuracies of the model</li>
+        </ul>
+
+        <div class="warning-box">
+            <p>Note: This API is designed for internal network use. It is not recommended to expose it directly to the public internet. If public access is needed, consider implementing proper authentication and rate-limiting mechanisms.</p>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>AI Fake News Detection API Documentation &copy; 2025</p>
+        <p>Powered by FastAPI and Qwen2.5 LLM</p>
+    </div>
+</footer>
+</body>
+</html>
